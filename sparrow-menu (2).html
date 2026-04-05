@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Sparrow Italian Pizza — Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#0D0A07;--surface:#161108;--card:#1C1510;--card2:#231A0F;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);
+  --red:#D94F38;--red2:#E8604A;--red-glow:rgba(217,79,56,0.22);
+  --gold:#C9943A;--gold2:#E0AD50;
+  --text:#F0E8D8;--text2:rgba(240,232,216,0.6);--text3:rgba(240,232,216,0.32);
+  --green:#3D9160;
+}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);display:flex;flex-direction:column}
+
+/* SPLASH */
+#splash{position:fixed;inset:0;background:var(--bg);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.sp-logo{font-family:'Cormorant Garamond',serif;font-size:54px;font-weight:700;color:var(--text);letter-spacing:-1px;opacity:0;animation:fadeIn .8s .3s forwards}
+.sp-sub{font-size:12px;color:var(--text3);letter-spacing:4px;text-transform:uppercase;font-weight:300;margin-top:6px;opacity:0;animation:fadeIn .6s .8s forwards}
+.sp-bar{width:100px;height:1px;background:rgba(255,255,255,0.1);margin-top:36px;overflow:hidden;opacity:0;animation:fadeIn .4s 1s forwards}
+.sp-fill{height:100%;width:0;background:var(--red);animation:fillBar 1.1s 1.2s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes fadeIn{to{opacity:1}}
+@keyframes fillBar{to{width:100%}}
+
+/* HEADER */
+header{flex-shrink:0;position:relative;overflow:hidden;border-bottom:0.5px solid var(--border)}
+.h-bg{position:absolute;inset:0;background:linear-gradient(180deg,#1F1409 0%,#0D0A07 100%)}
+.h-glow{position:absolute;top:-80px;right:-60px;width:280px;height:200px;background:radial-gradient(ellipse,rgba(217,79,56,0.14),transparent 70%);pointer-events:none}
+.h-inner{position:relative;padding:18px 16px 0}
+.h-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px}
+.table-chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.05);border:0.5px solid var(--border2);border-radius:20px;padding:5px 12px;font-size:11px;color:var(--text2)}
+.live-dot{width:6px;height:6px;border-radius:50%;background:#4ADE80;animation:blink 2s infinite;flex-shrink:0}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.r-pills{display:flex;gap:5px}
+.r-pill{background:rgba(255,255,255,0.05);border:0.5px solid var(--border);border-radius:7px;padding:4px 9px;font-size:10px;color:var(--text3)}
+.r-star{color:var(--gold)}
+.h-name{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:700;color:var(--text);line-height:1;letter-spacing:-.5px}
+.h-name em{font-style:italic;color:var(--gold2)}
+.h-loc{font-size:10px;color:var(--text3);letter-spacing:2.5px;text-transform:uppercase;font-weight:300;margin-top:4px;margin-bottom:12px}
+.h-tags{display:flex;gap:6px;padding-bottom:14px;flex-wrap:wrap}
+.h-tag{font-size:10px;color:var(--text3)}
+.h-sep{font-size:10px;color:var(--border2)}
+
+/* CATS */
+.cats-wrap{flex-shrink:0;background:var(--surface);border-bottom:0.5px solid var(--border)}
+.cats{display:flex;gap:5px;padding:10px 14px;overflow-x:auto;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat-btn{flex-shrink:0;padding:7px 14px;border-radius:10px;font-size:12px;font-weight:500;cursor:pointer;border:0.5px solid var(--border);color:var(--text2);background:transparent;transition:all .2s;white-space:nowrap;font-family:'Outfit',sans-serif}
+.cat-btn.active{background:var(--red);color:#fff;border-color:var(--red);box-shadow:0 0 18px var(--red-glow)}
+
+/* SCROLL */
+.scroll-area{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;background:var(--bg);padding-bottom:8px}
+.scroll-area::-webkit-scrollbar{display:none}
+
+/* SECTION HEAD */
+.sec-head{padding:18px 14px 8px;display:flex;align-items:center;gap:10px}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:600;color:var(--text)}
+.sec-ct{font-size:11px;color:var(--text3);font-weight:300}
+.sec-ln{flex:1;height:.5px;background:var(--border);margin-left:6px}
+
+/* BANNER */
+.banner{margin:6px 12px 4px;background:linear-gradient(135deg,rgba(201,148,58,0.1),rgba(217,79,56,0.06));border:0.5px solid rgba(201,148,58,0.18);border-radius:12px;padding:12px 14px;display:flex;gap:10px;align-items:center}
+.bn-img{width:40px;height:40px;border-radius:8px;object-fit:cover;flex-shrink:0}
+.bn-title{font-family:'Cormorant Garamond',serif;font-size:14px;font-weight:600;color:var(--gold2)}
+.bn-sub{font-size:11px;color:var(--text3);font-weight:300;margin-top:1px}
+
+/* ITEMS */
+.items-wrap{padding:0 12px;display:flex;flex-direction:column;gap:8px;margin-bottom:4px}
+.item-card{background:var(--card);border:0.5px solid var(--border);border-radius:14px;overflow:hidden;transition:border-color .2s,transform .15s;cursor:pointer;display:flex;align-items:stretch;min-height:100px}
+.item-card:hover{border-color:rgba(217,79,56,.22);transform:translateY(-1px)}
+.item-card.feat{border-color:rgba(201,148,58,.18);background:linear-gradient(135deg,var(--card),rgba(201,148,58,.03))}
+.item-img-wrap{width:96px;flex-shrink:0;position:relative;overflow:hidden;background:var(--card2)}
+.item-img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.item-card:hover .item-img{transform:scale(1.04)}
+.img-overlay{position:absolute;inset:0;background:linear-gradient(90deg,transparent 60%,var(--card))}
+.item-body{flex:1;padding:11px 11px 9px;display:flex;flex-direction:column;justify-content:space-between}
+.item-name{font-size:13px;font-weight:600;color:var(--text);line-height:1.3;margin-bottom:3px}
+.badges{display:flex;gap:3px;flex-wrap:wrap;margin-bottom:4px}
+.badge{display:inline-flex;align-items:center;gap:3px;padding:2px 6px;border-radius:4px;font-size:8.5px;font-weight:500}
+.b-veg{background:rgba(61,145,96,.12);border:0.5px solid rgba(61,145,96,.3)}
+.b-nv{background:rgba(217,79,56,.1);border:0.5px solid rgba(217,79,56,.25)}
+.veg-sq{width:7px;height:7px;border-radius:1px;background:var(--green)}
+.nv-tri{width:0;height:0;border-left:3.5px solid transparent;border-right:3.5px solid transparent;border-bottom:7px solid var(--red)}
+.b-bs{background:rgba(201,148,58,.12);color:#E0AD50;border:0.5px solid rgba(201,148,58,.22)}
+.b-chef{background:rgba(217,79,56,.1);color:var(--red2);border:0.5px solid rgba(217,79,56,.18)}
+.b-new{background:rgba(61,145,96,.12);color:#5EC988;border:0.5px solid rgba(61,145,96,.22)}
+.item-desc{font-size:10.5px;color:var(--text3);line-height:1.5;font-weight:300;margin-bottom:7px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item-foot{display:flex;align-items:center;justify-content:space-between}
+.price{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:var(--text)}
+.price sup{font-size:11px;font-weight:400;color:var(--text2)}
+.old-price{font-size:11px;color:var(--text3);text-decoration:line-through;margin-left:4px;font-weight:300}
+.add-btn{width:30px;height:30px;border-radius:8px;background:rgba(217,79,56,.12);border:0.5px solid rgba(217,79,56,.3);color:var(--red2);font-size:20px;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;flex-shrink:0;line-height:1}
+.add-btn:hover{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 0 12px var(--red-glow)}
+.qty-ctrl{display:flex;align-items:center;gap:5px}
+.q-btn{width:26px;height:26px;border-radius:6px;background:rgba(255,255,255,.06);border:0.5px solid var(--border);color:var(--text2);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.q-btn:hover{background:var(--red);color:#fff;border-color:var(--red)}
+.q-num{font-size:13px;font-weight:600;color:var(--text);min-width:14px;text-align:center}
+
+/* CART BAR */
+#cartBar{flex-shrink:0;background:var(--red);height:0;overflow:hidden;transition:height .3s cubic-bezier(.4,0,.2,1);cursor:pointer}
+#cartBar.open{height:58px}
+.cb-inner{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 16px}
+.cb-left{display:flex;align-items:center;gap:9px}
+.cb-cnt{background:rgba(255,255,255,.22);color:#fff;width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600}
+.cb-lbl{font-size:13px;color:rgba(255,255,255,.88)}
+.cb-total{font-family:'Cormorant Garamond',serif;font-size:20px;color:#fff;font-weight:700}
+
+/* ITEM MODAL */
+#modal{position:fixed;inset:0;z-index:500;display:flex;flex-direction:column;justify-content:flex-end;pointer-events:none;opacity:0;transition:opacity .25s}
+#modal.open{pointer-events:all;opacity:1}
+.m-back{position:absolute;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(5px)}
+.m-sheet{position:relative;background:var(--card);border-radius:24px 24px 0 0;border-top:.5px solid var(--border2);max-height:88vh;overflow-y:auto;transform:translateY(100%);transition:transform .3s cubic-bezier(.4,0,.2,1)}
+#modal.open .m-sheet{transform:none}
+.m-handle{width:38px;height:4px;background:var(--border2);border-radius:2px;margin:12px auto 0}
+.m-img{width:100%;height:200px;object-fit:cover;display:block}
+.m-body{padding:16px 18px 28px}
+.m-name{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;color:var(--text);margin-bottom:7px}
+.m-badges{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+.m-desc{font-size:13px;color:var(--text2);line-height:1.7;font-weight:300;margin-bottom:14px}
+.m-pr-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-top:.5px solid var(--border);border-bottom:.5px solid var(--border);margin-bottom:14px}
+.m-price{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;color:var(--text)}
+.m-add{background:var(--red);color:#fff;border:none;border-radius:12px;padding:12px 26px;font-size:14px;font-weight:500;cursor:pointer;font-family:'Outfit',sans-serif;box-shadow:0 4px 18px var(--red-glow);transition:all .2s}
+.m-add:hover{background:var(--red2);transform:translateY(-1px)}
+.m-info{display:flex;flex-direction:column;gap:7px}
+.m-info-row{font-size:12px;color:var(--text3);font-weight:300}
+.m-close{position:absolute;top:14px;right:15px;width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.4);border:none;color:rgba(255,255,255,.7);font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2}
+
+/* CART MODAL */
+#cartModal{position:fixed;inset:0;z-index:600;display:flex;flex-direction:column;justify-content:flex-end;pointer-events:none;opacity:0;transition:opacity .25s}
+#cartModal.open{pointer-events:all;opacity:1}
+.cm-back{position:absolute;inset:0;background:rgba(0,0,0,.8);backdrop-filter:blur(6px)}
+.cm-sheet{position:relative;background:var(--surface);border-radius:24px 24px 0 0;border-top:.5px solid var(--border2);max-height:82vh;overflow-y:auto;transform:translateY(100%);transition:transform .3s cubic-bezier(.4,0,.2,1)}
+#cartModal.open .cm-sheet{transform:none}
+.cm-head{padding:14px 18px 12px;display:flex;align-items:center;justify-content:space-between;border-bottom:.5px solid var(--border);position:sticky;top:0;background:var(--surface);z-index:1}
+.cm-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--text)}
+.cm-close{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.07);border:none;color:var(--text2);font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.cart-list{padding:0 14px}
+.ci{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:.5px solid var(--border)}
+.ci-img{width:44px;height:44px;border-radius:8px;object-fit:cover;flex-shrink:0;background:var(--card2)}
+.ci-info{flex:1}
+.ci-name{font-size:13px;font-weight:500;color:var(--text);margin-bottom:2px}
+.ci-price{font-size:11px;color:var(--text3);font-weight:300}
+.ci-ctrl{display:flex;align-items:center;gap:5px}
+.ci-btn{width:24px;height:24px;border-radius:6px;background:rgba(255,255,255,.05);border:.5px solid var(--border);color:var(--text2);font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.ci-btn:hover{background:var(--red);color:#fff;border-color:var(--red)}
+.ci-q{font-size:13px;font-weight:600;color:var(--text);min-width:14px;text-align:center}
+.cart-sum{padding:12px 14px 0}
+.cs-row{display:flex;justify-content:space-between;font-size:12px;color:var(--text3);margin-bottom:7px;font-weight:300}
+.cs-total{display:flex;justify-content:space-between;padding-top:10px;border-top:.5px solid var(--border2);margin-top:4px}
+.cs-tl{font-size:14px;font-weight:500;color:var(--text)}
+.cs-tv{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--text)}
+.empty-c{padding:36px 20px;text-align:center;font-size:13px;color:var(--text3);font-weight:300}
+.proceed-btn{display:block;width:calc(100% - 28px);margin:14px 14px 0;background:var(--red);color:#fff;border:none;border-radius:14px;padding:15px;font-size:15px;font-weight:600;cursor:pointer;font-family:'Outfit',sans-serif;box-shadow:0 4px 22px var(--red-glow);transition:all .2s;text-align:center}
+.proceed-btn:hover{background:var(--red2);transform:translateY(-1px)}
+
+/* NAME MODAL */
+#nameModal{position:fixed;inset:0;z-index:700;display:flex;flex-direction:column;justify-content:flex-end;pointer-events:none;opacity:0;transition:opacity .25s}
+#nameModal.open{pointer-events:all;opacity:1}
+.nm-back{position:absolute;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(6px)}
+.nm-sheet{position:relative;background:var(--card);border-radius:24px 24px 0 0;border-top:.5px solid var(--border2);padding:0 0 36px;transform:translateY(100%);transition:transform .3s cubic-bezier(.4,0,.2,1)}
+#nameModal.open .nm-sheet{transform:none}
+.nm-handle{width:38px;height:4px;background:var(--border2);border-radius:2px;margin:12px auto 20px}
+.nm-body{padding:0 20px}
+.nm-title{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;color:var(--text);margin-bottom:6px}
+.nm-sub{font-size:13px;color:var(--text3);font-weight:300;margin-bottom:22px;line-height:1.65}
+.nm-label{font-size:11px;color:var(--text3);font-weight:500;margin-bottom:8px;display:block;letter-spacing:.8px;text-transform:uppercase}
+.nm-input{width:100%;background:rgba(255,255,255,.05);border:.5px solid var(--border2);border-radius:12px;padding:14px 16px;font-size:16px;color:var(--text);font-family:'Outfit',sans-serif;font-weight:400;outline:none;transition:border-color .2s;margin-bottom:16px}
+.nm-input:focus{border-color:rgba(217,79,56,.5);background:rgba(217,79,56,.04)}
+.nm-input::placeholder{color:var(--text3)}
+.nm-note{font-size:11px;color:var(--text3);margin-bottom:20px;font-weight:300;line-height:1.6;background:rgba(255,255,255,.03);border:.5px solid var(--border);border-radius:10px;padding:10px 12px}
+.nm-btn{width:100%;background:var(--red);color:#fff;border:none;border-radius:14px;padding:16px;font-size:15px;font-weight:600;cursor:pointer;font-family:'Outfit',sans-serif;box-shadow:0 4px 22px var(--red-glow);transition:all .2s;display:flex;align-items:center;justify-content:center;gap:9px}
+.nm-btn:hover{background:var(--red2);transform:translateY(-1px)}
+.nm-btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+.wa-icon{width:20px;height:20px;flex-shrink:0}
+
+/* ORDER SUMMARY in name modal */
+.nm-summary{background:rgba(255,255,255,.03);border:.5px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:16px}
+.nm-sum-title{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.8px;margin-bottom:10px;font-weight:500}
+.nm-sum-item{display:flex;justify-content:space-between;font-size:12px;color:var(--text2);margin-bottom:5px;font-weight:300}
+.nm-sum-total{display:flex;justify-content:space-between;padding-top:8px;border-top:.5px solid var(--border);margin-top:4px}
+.nm-sum-tl{font-size:13px;font-weight:500;color:var(--text)}
+.nm-sum-tv{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:700;color:var(--text)}
+
+/* TOAST */
+#toast{position:fixed;bottom:70px;left:50%;transform:translateX(-50%) translateY(8px);background:rgba(42,120,74,.95);backdrop-filter:blur(8px);color:#fff;padding:9px 18px;border-radius:20px;font-size:12px;font-weight:500;opacity:0;transition:all .25s;pointer-events:none;white-space:nowrap;z-index:800}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ORDER SENT SCREEN */
+#sent{position:fixed;inset:0;background:var(--bg);z-index:900;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;opacity:0;pointer-events:none;transition:opacity .4s}
+#sent.show{opacity:1;pointer-events:all}
+.sent-ring{width:88px;height:88px;border-radius:50%;background:rgba(42,120,74,.12);border:1.5px solid rgba(42,120,74,.35);display:flex;align-items:center;justify-content:center;margin-bottom:22px;animation:popIn .5s .1s both}
+.sent-check{font-size:38px}
+@keyframes popIn{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.sent-title{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:700;color:var(--text);text-align:center;margin-bottom:8px}
+.sent-name{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--gold2);font-weight:600;text-align:center;margin-bottom:10px}
+.sent-sub{font-size:13px;color:var(--text2);text-align:center;font-weight:300;line-height:1.75;max-width:280px;margin-bottom:32px}
+.sent-wa{background:rgba(42,120,74,.15);border:.5px solid rgba(42,120,74,.3);border-radius:12px;padding:12px 20px;display:flex;align-items:center;gap:10px;margin-bottom:16px;cursor:pointer}
+.sent-wa-text{font-size:13px;color:#5EC988;font-weight:400}
+.sent-back{background:rgba(255,255,255,.06);color:var(--text2);border:.5px solid var(--border2);border-radius:12px;padding:13px 36px;font-size:14px;font-weight:400;cursor:pointer;font-family:'Outfit',sans-serif;transition:all .2s}
+.sent-back:hover{background:rgba(255,255,255,.1);color:var(--text)}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.items-wrap .item-card{animation:fadeUp .3s ease both}
+.items-wrap .item-card:nth-child(1){animation-delay:.04s}
+.items-wrap .item-card:nth-child(2){animation-delay:.09s}
+.items-wrap .item-card:nth-child(3){animation-delay:.14s}
+.items-wrap .item-card:nth-child(4){animation-delay:.19s}
+.items-wrap .item-card:nth-child(5){animation-delay:.24s}
+.items-wrap .item-card:nth-child(6){animation-delay:.29s}
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div class="sp-logo">Sparrow</div>
+  <div class="sp-sub">Italian Pizza · Kurnool</div>
+  <div class="sp-bar"><div class="sp-fill"></div></div>
+</div>
+
+<div id="toast"></div>
+
+<!-- HEADER -->
+<header>
+  <div class="h-bg"></div>
+  <div class="h-glow"></div>
+  <div class="h-inner">
+    <div class="h-top">
+      <div class="table-chip"><div class="live-dot"></div>Table 4 · Dine In</div>
+      <div class="r-pills">
+        <div class="r-pill"><span class="r-star">★</span> 4.2 Google</div>
+        <div class="r-pill"><span class="r-star">★</span> 3.8 Zomato</div>
+      </div>
+    </div>
+    <div class="h-name">Sparrow <em>Italian</em> Pizza</div>
+    <div class="h-loc">Kurnool · Est. 2018</div>
+    <div class="h-tags">
+      <span class="h-tag">🍕 Italian Cuisine</span>
+      <span class="h-sep"> · </span>
+      <span class="h-tag">⏱ 20–35 min</span>
+      <span class="h-sep"> · </span>
+      <span class="h-tag">📍 #4 of 542</span>
+    </div>
+  </div>
+</header>
+
+<!-- CATEGORIES -->
+<div class="cats-wrap">
+  <div class="cats">
+    <button class="cat-btn active" onclick="switchCat('pizza',this)">🍕 Pizzas</button>
+    <button class="cat-btn" onclick="switchCat('pasta',this)">🍝 Pasta</button>
+    <button class="cat-btn" onclick="switchCat('burgers',this)">🍔 Burgers</button>
+    <button class="cat-btn" onclick="switchCat('starters',this)">🥗 Starters</button>
+    <button class="cat-btn" onclick="switchCat('sides',this)">🍟 Sides</button>
+    <button class="cat-btn" onclick="switchCat('drinks',this)">🥤 Drinks</button>
+    <button class="cat-btn" onclick="switchCat('desserts',this)">🍰 Desserts</button>
+  </div>
+</div>
+
+<!-- SCROLL AREA -->
+<div class="scroll-area" id="scrollArea"></div>
+
+<!-- CART BAR -->
+<div id="cartBar" onclick="openCart()">
+  <div class="cb-inner">
+    <div class="cb-left">
+      <div class="cb-cnt" id="cbCnt">0</div>
+      <div class="cb-lbl">items in your order</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <div class="cb-total" id="cbTotal">₹0</div>
+      <div style="font-size:12px;color:rgba(255,255,255,.6)">View →</div>
+    </div>
+  </div>
+</div>
+
+<!-- ITEM DETAIL MODAL -->
+<div id="modal" onclick="closeModalBack(event)">
+  <div class="m-back"></div>
+  <div class="m-sheet">
+    <div class="m-handle"></div>
+    <button class="m-close" onclick="closeModal()">✕</button>
+    <img class="m-img" id="mImg" src="" alt="">
+    <div class="m-body">
+      <div class="m-name" id="mName"></div>
+      <div class="m-badges" id="mBadges"></div>
+      <div class="m-desc" id="mDesc"></div>
+      <div class="m-pr-row">
+        <div class="m-price" id="mPrice"></div>
+        <button class="m-add" onclick="modalAdd()">Add to Order</button>
+      </div>
+      <div class="m-info" id="mInfo"></div>
+    </div>
+  </div>
+</div>
+
+<!-- CART MODAL -->
+<div id="cartModal" onclick="closeCartBack(event)">
+  <div class="cm-back"></div>
+  <div class="cm-sheet">
+    <div class="cm-head">
+      <div class="cm-title">Your Order</div>
+      <button class="cm-close" onclick="closeCart()">✕</button>
+    </div>
+    <div class="cart-list" id="cartList"></div>
+    <div class="cart-sum" id="cartSum"></div>
+    <button class="proceed-btn" onclick="goToName()">Proceed to Place Order →</button>
+    <div style="height:16px"></div>
+  </div>
+</div>
+
+<!-- NAME + TABLE MODAL -->
+<div id="nameModal">
+  <div class="nm-back" onclick="closeNameModal()"></div>
+  <div class="nm-sheet">
+    <div class="nm-handle"></div>
+    <div class="nm-body">
+      <div class="nm-title">One last step!</div>
+      <div class="nm-sub">Tell us your name and table so the kitchen knows your order.</div>
+
+      <div class="nm-summary" id="nmSummary"></div>
+
+      <label class="nm-label">Your Name</label>
+      <input class="nm-input" id="custName" type="text" placeholder="e.g. Rahul, Priya, Arjun…" autocomplete="name" oninput="checkReady()">
+
+      <label class="nm-label">Table Number</label>
+      <input class="nm-input" id="tableNum" type="text" placeholder="e.g. Table 4, Table 7…" autocomplete="off" oninput="checkReady()">
+
+      <div class="nm-note">📱 Your order will open in WhatsApp and be sent directly to the restaurant. No app download needed.</div>
+
+      <button class="nm-btn" id="nmBtn" onclick="sendOrder()" disabled>
+        <svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Send Order on WhatsApp
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ORDER SENT CONFIRMATION -->
+<div id="sent">
+  <div class="sent-ring"><div class="sent-check">✅</div></div>
+  <div class="sent-title">Order Sent!</div>
+  <div class="sent-name" id="sentName"></div>
+  <div class="sent-sub">Your order has been sent to the kitchen via WhatsApp. Your waiter will confirm it shortly.</div>
+  <div class="sent-wa">
+    <svg style="width:20px;height:20px;color:#5EC988;flex-shrink:0" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    <div class="sent-wa-text">Sent via WhatsApp to Sparrow Italian Pizza</div>
+  </div>
+  <button class="sent-back" onclick="resetOrder()">Browse Menu Again</button>
+</div>
+
+<script>
+// ═══════════════════════════════════════════
+//  !! CHANGE THIS TO OWNER'S WHATSAPP NUMBER !!
+//  Format: country code + number (no +, no spaces)
+//  Example India: 919876543210
+const OWNER_PHONE = '919100000000';
+// ═══════════════════════════════════════════
+
+const MENU = {
+  pizza:{label:'Pizzas',
+    banner:{img:'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=80&q=70',title:"Chef's Special Tonight",sub:'Funghi Tartufo · ₹359 (was ₹399)'},
+    items:[
+      {id:1,name:'Margherita Classica',desc:'San Marzano tomato sauce, fresh fior di latte mozzarella, fresh basil, extra virgin olive oil. Our most beloved pizza — simple and perfect.',price:249,veg:true,badges:['bs'],img:'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&q=75',info:['📐 Thin crust · 10 inch','🌾 Contains gluten, dairy','👥 Serves 1–2']},
+      {id:2,name:'Pollo al Aglio',desc:'Roasted garlic cream base, chicken tikka, caramelised onion, mozzarella, green chilli. A Sparrow original.',price:329,veg:false,badges:['chef','bs'],img:'https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=400&q=75',info:['📐 Thin crust · 10 inch','🌾 Contains gluten, dairy, poultry','👥 Serves 1–2']},
+      {id:3,name:'Funghi Tartufo',desc:'Wild mushroom medley, truffle oil drizzle, gouda cheese, fresh thyme, roasted garlic. Earthy and luxurious.',price:359,old:399,veg:true,badges:['chef'],img:'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400&q=75',info:['📐 Thin crust · 10 inch','🌾 Contains gluten, dairy','👥 Serves 1–2']},
+      {id:4,name:'Diavola Piccante',desc:'Double pepperoni, pickled jalapeños, smoked mozzarella, chilli flakes, honey drizzle. Not for the faint-hearted.',price:369,veg:false,badges:[],img:'https://images.unsplash.com/photo-1628840042765-356cda07504e?w=400&q=75',info:['📐 Thick crust · 10 inch','🌾 Contains gluten, dairy, pork','👥 Serves 1–2']},
+      {id:5,name:'Verdure Arrostite',desc:'Roasted bell peppers, zucchini, sun-dried tomatoes, olives, pesto base, buffalo mozzarella. A garden on a crust.',price:299,veg:true,badges:['new'],img:'https://images.unsplash.com/photo-1571066811602-716837d681de?w=400&q=75',info:['📐 Thin crust · 10 inch','🌾 Contains gluten, dairy','👥 Serves 1–2']},
+      {id:6,name:'Pollo Piccante',desc:'Tandoori chicken, red onion, capsicum, jalapeño, mozzarella, house spice blend. Where Italian meets Indian soul.',price:319,veg:false,badges:['bs'],img:'https://images.unsplash.com/photo-1600628421055-4d30de868b8f?w=400&q=75',info:['📐 Thick crust · 10 inch','🌾 Contains gluten, dairy, poultry','👥 Serves 1–2']},
+    ]},
+  pasta:{label:'Pasta',items:[
+    {id:10,name:'Spaghetti Carbonara',desc:'Spaghetti, crispy pancetta, egg yolk, pecorino romano, fresh black pepper. The Roman classic done right.',price:249,veg:false,badges:['chef'],img:'https://images.unsplash.com/photo-1612874742237-6526221588e3?w=400&q=75',info:['👥 Serves 1','🌾 Contains gluten, dairy, eggs, pork']},
+    {id:11,name:'Penne Arrabbiata',desc:'Penne rigate, fiery San Marzano tomato sauce, garlic, fresh parsley. Simple, bold, honest.',price:199,veg:true,badges:[],img:'https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=400&q=75',info:['👥 Serves 1','🌾 Contains gluten']},
+    {id:12,name:'Pollo e Pesto',desc:'Rigatoni, grilled chicken, roasted cherry tomatoes, basil pesto cream sauce, parmesan shavings.',price:269,veg:false,badges:['bs'],img:'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=400&q=75',info:['👥 Serves 1','🌾 Contains gluten, dairy, poultry']},
+    {id:13,name:'Quattro Formaggi',desc:'Fettuccine tossed in a rich four-cheese sauce — mozzarella, cheddar, parmesan, and gorgonzola. Pure indulgence.',price:289,old:320,veg:true,badges:[],img:'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=400&q=75',info:['👥 Serves 1','🌾 Contains gluten, dairy']},
+  ]},
+  burgers:{label:'Burgers',items:[
+    {id:20,name:'Sparrow Smash Burger',desc:'Double smash patty, American cheese, shredded lettuce, pickles, secret Sparrow sauce on a brioche bun.',price:229,veg:false,badges:['bs','chef'],img:'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=75',info:['👥 Serves 1','🌾 Contains gluten, dairy, eggs, beef']},
+    {id:21,name:'Crispy Chicken Burger',desc:'Southern fried chicken breast, coleslaw, chipotle mayo, iceberg lettuce, jalapeños. Juicy with a kick.',price:199,veg:false,badges:['bs'],img:'https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=400&q=75',info:['👥 Serves 1','🌾 Contains gluten, dairy, poultry']},
+    {id:22,name:'Garden Veggie Burger',desc:'House-made beetroot and black bean patty, avocado spread, tomato relish, toasted brioche bun.',price:169,veg:true,badges:['new'],img:'https://images.unsplash.com/photo-1520072959219-c595dc870360?w=400&q=75',info:['👥 Serves 1','🌾 Contains gluten, dairy']},
+    {id:23,name:'Truffle Cheese Burger',desc:'Single patty, double cheddar, truffle aioli, caramelised onion, rocket on a pretzel bun. Premium.',price:259,veg:false,badges:['chef'],img:'https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=400&q=75',info:['👥 Serves 1','🌾 Contains gluten, dairy, beef, eggs']},
+  ]},
+  starters:{label:'Starters',items:[
+    {id:30,name:'Calamari Fritti',desc:'Lightly battered squid rings, lemon aioli, marinara dipping sauce. Perfectly crispy, wonderfully tender.',price:249,veg:false,badges:['chef'],img:'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=400&q=75',info:['👥 Serves 2','🌾 Contains gluten, seafood, eggs']},
+    {id:31,name:'Bruschetta al Pomodoro',desc:'Toasted sourdough, heirloom tomatoes, fresh basil, burrata, aged balsamic glaze.',price:169,veg:true,badges:['bs'],img:'https://images.unsplash.com/photo-1572695157366-5e585ab2b69f?w=400&q=75',info:['👥 Serves 2','🌾 Contains gluten, dairy']},
+    {id:32,name:'Caesar Salad',desc:'Romaine lettuce, house Caesar dressing, parmesan shavings, herb croutons.',price:199,veg:true,badges:[],img:'https://images.unsplash.com/photo-1546793665-c74683f339c1?w=400&q=75',info:['👥 Serves 1–2','🌾 Contains gluten, dairy, eggs']},
+    {id:33,name:'Chicken Wings (6 pcs)',desc:'Buffalo style or classic BBQ — crispy double-fried wings, blue cheese dip, celery sticks.',price:219,veg:false,badges:['bs'],img:'https://images.unsplash.com/photo-1567620832903-9fc6debc209f?w=400&q=75',info:['👥 Serves 1–2','🌾 Contains gluten, dairy, poultry']},
+  ]},
+  sides:{label:'Sides',items:[
+    {id:40,name:'Truffle Parmesan Fries',desc:'Crispy shoestring fries, truffle oil, grated parmesan, chives, sea salt. Seriously addictive.',price:139,veg:true,badges:['chef'],img:'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=400&q=75',info:['👥 Serves 1–2','🌾 Contains gluten, dairy']},
+    {id:41,name:'Loaded Cheese Fries',desc:'Thick-cut fries, cheddar cheese sauce, jalapeños, crispy bacon bits, sour cream.',price:149,veg:false,badges:['bs'],img:'https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?w=400&q=75',info:['👥 Serves 1–2','🌾 Contains gluten, dairy, pork']},
+    {id:42,name:'Garlic Herb Bread',desc:'Sourdough baguette, compound herb butter, mozzarella, roasted garlic. Pairs with everything.',price:99,veg:true,badges:[],img:'https://images.unsplash.com/photo-1619535860434-cf9b902a1e07?w=400&q=75',info:['👥 Serves 2','🌾 Contains gluten, dairy']},
+    {id:43,name:'Mozzarella Sticks (5 pcs)',desc:'Hand-breaded mozzarella sticks, pull-apart cheese inside, marinara dipping sauce.',price:179,veg:true,badges:['new'],img:'https://images.unsplash.com/photo-1548340748-6d2b7d7da280?w=400&q=75',info:['👥 Serves 1–2','🌾 Contains gluten, dairy']},
+  ]},
+  drinks:{label:'Drinks & Shakes',items:[
+    {id:50,name:'Chocolate Milkshake',desc:'Rich Belgian dark chocolate, full-fat cold milk, vanilla ice cream, whipped cream rosette. Pure bliss.',price:149,veg:true,badges:['bs'],img:'https://images.unsplash.com/photo-1572490122747-3e9b23d7e47a?w=400&q=75',info:['📐 500ml','🌾 Contains dairy']},
+    {id:51,name:'Strawberry Dream Shake',desc:'Fresh strawberries, vanilla ice cream, cold milk, strawberry compote swirl. Fruity and refreshing.',price:139,veg:true,badges:[],img:'https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?w=400&q=75',info:['📐 500ml','🌾 Contains dairy']},
+    {id:52,name:'Sparrow Cold Coffee',desc:'Double-shot espresso, cold milk, vanilla syrup, coffee ice cubes. The best cold coffee in Kurnool.',price:119,veg:true,badges:['bs'],img:'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400&q=75',info:['📐 400ml','🌾 Contains dairy, caffeine']},
+    {id:53,name:'Virgin Mojito',desc:'Fresh lime, mint leaves, soda, sugar syrup, crushed ice. The perfect refresher.',price:99,veg:true,badges:['new'],img:'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400&q=75',info:['📐 400ml','🌾 No allergens']},
+    {id:54,name:'Mango Lassi',desc:'Alphonso mango puree, thick curd, cardamom, saffron. Desi and divine.',price:109,veg:true,badges:[],img:'https://images.unsplash.com/photo-1527661591475-527312dd65f5?w=400&q=75',info:['📐 400ml','🌾 Contains dairy']},
+  ]},
+  desserts:{label:'Desserts',
+    banner:{img:'https://images.unsplash.com/photo-1602351447937-745cb720612f?w=80&q=70',title:'Lava Cake — Baked to Order',sub:'Allow 8 minutes · Worth every second'},
+    items:[
+      {id:60,name:'Chocolate Lava Cake',desc:'Warm dark chocolate cake, molten centre, vanilla bean ice cream scoop, raspberry coulis. Order it. Now.',price:169,veg:true,badges:['chef','bs'],img:'https://images.unsplash.com/photo-1602351447937-745cb720612f?w=400&q=75',info:['👥 Serves 1','🌾 Contains gluten, dairy, eggs','⏱ Baked to order — 8 minutes']},
+      {id:61,name:'Tiramisu Classico',desc:'Savoiardi biscuits soaked in espresso, mascarpone cream, dusted cocoa. The Italian classic, done impeccably.',price:179,veg:true,badges:['chef'],img:'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=400&q=75',info:['👥 Serves 1','🌾 Contains gluten, dairy, eggs']},
+      {id:62,name:'Panna Cotta',desc:'Vanilla bean panna cotta, seasonal berry compote, fresh mint. Silky, delicate, utterly satisfying.',price:149,veg:true,badges:['new'],img:'https://images.unsplash.com/photo-1488477181946-6428a0291777?w=400&q=75',info:['👥 Serves 1','🌾 Contains dairy']},
+      {id:63,name:'Nutella Calzone',desc:'Fried pizza dough filled with Nutella, dusted with icing sugar, served with vanilla ice cream.',price:189,veg:true,badges:[],img:'https://images.unsplash.com/photo-1548365328-8c6db3220e4c?w=400&q=75',info:['👥 Serves 1–2','🌾 Contains gluten, dairy, nuts, eggs']},
+    ]}
+};
+
+// ── LOOKUP ──
+const lookup = {};
+Object.values(MENU).forEach(c => c.items.forEach(i => lookup[i.id] = i));
+
+// ── STATE ──
+let cart = {}, curCat = 'pizza', curItem = null;
+
+// ── BADGE HTML ──
+function badgeHtml(item) {
+  return `
+    ${item.veg ? '<span class="badge b-veg"><div class="veg-sq"></div></span>' : '<span class="badge b-nv"><div class="nv-tri"></div></span>'}
+    ${item.badges.includes('bs') ? '<span class="badge b-bs">⭐ Bestseller</span>' : ''}
+    ${item.badges.includes('chef') ? '<span class="badge b-chef">👨‍🍳 Chef\'s Pick</span>' : ''}
+    ${item.badges.includes('new') ? '<span class="badge b-new">✨ New</span>' : ''}
+  `;
+}
+
+// ── RENDER CATEGORY ──
+function renderCat(cat) {
+  const area = document.getElementById('scrollArea');
+  const data = MENU[cat];
+  let html = '';
+  if (data.banner) {
+    html += `<div class="banner">
+      <img class="bn-img" src="${data.banner.img}" alt="" loading="lazy">
+      <div><div class="bn-title">${data.banner.title}</div><div class="bn-sub">${data.banner.sub}</div></div>
+    </div>`;
+  }
+  html += `<div class="sec-head"><div class="sec-title">${data.label}</div><div class="sec-ct">${data.items.length} items</div><div class="sec-ln"></div></div>`;
+  html += `<div class="items-wrap">`;
+  data.items.forEach(item => {
+    const q = cart[item.id] ? cart[item.id].qty : 0;
+    const feat = item.badges.includes('chef') || item.badges.includes('bs');
+    const ctrl = q === 0
+      ? `<button class="add-btn" onclick="event.stopPropagation();quickAdd(${item.id})">+</button>`
+      : `<div class="qty-ctrl">
+          <button class="q-btn" onclick="event.stopPropagation();changeQty(${item.id},-1)">−</button>
+          <span class="q-num">${q}</span>
+          <button class="q-btn" onclick="event.stopPropagation();changeQty(${item.id},1)">+</button>
+        </div>`;
+    html += `<div class="item-card${feat ? ' feat' : ''}" onclick="openItemModal(${item.id})">
+      <div class="item-img-wrap">
+        <img class="item-img" src="${item.img}" alt="${item.name}" loading="lazy">
+        <div class="img-overlay"></div>
+      </div>
+      <div class="item-body">
+        <div class="item-name">${item.name}</div>
+        <div class="badges">${badgeHtml(item)}</div>
+        <div class="item-desc">${item.desc}</div>
+        <div class="item-foot">
+          <div><span class="price"><sup>₹</sup>${item.price}</span>${item.old ? `<span class="old-price">₹${item.old}</span>` : ''}</div>
+          ${ctrl}
+        </div>
+      </div>
+    </div>`;
+  });
+  html += `</div>`;
+  area.innerHTML = html;
+  area.scrollTop = 0;
+}
+
+function switchCat(cat, btn) {
+  curCat = cat;
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+  renderCat(cat);
+}
+
+// ── CART ──
+function quickAdd(id) {
+  const item = lookup[id]; if (!item) return;
+  cart[id] ? cart[id].qty++ : (cart[id] = { item, qty: 1 });
+  updateBar(); renderCat(curCat); showToast('Added to order ✓');
+}
+function changeQty(id, d) {
+  if (!cart[id]) return;
+  cart[id].qty += d;
+  if (cart[id].qty <= 0) delete cart[id];
+  updateBar(); renderCat(curCat);
+}
+function updateBar() {
+  const ids = Object.keys(cart);
+  const total = ids.reduce((s, id) => s + cart[id].item.price * cart[id].qty, 0);
+  const count = ids.reduce((s, id) => s + cart[id].qty, 0);
+  document.getElementById('cbCnt').textContent = count;
+  document.getElementById('cbTotal').textContent = '₹' + total;
+  const bar = document.getElementById('cartBar');
+  count > 0 ? bar.classList.add('open') : bar.classList.remove('open');
+}
+
+// ── ITEM MODAL ──
+function openItemModal(id) {
+  const item = lookup[id]; if (!item) return;
+  curItem = item;
+  document.getElementById('mImg').src = item.img;
+  document.getElementById('mImg').alt = item.name;
+  document.getElementById('mName').textContent = item.name;
+  document.getElementById('mPrice').textContent = '₹' + item.price;
+  document.getElementById('mDesc').textContent = item.desc;
+  document.getElementById('mBadges').innerHTML = badgeHtml(item);
+  document.getElementById('mInfo').innerHTML = (item.info || []).map(t => `<div class="m-info-row">${t}</div>`).join('');
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal() { document.getElementById('modal').classList.remove('open'); }
+function closeModalBack(e) {
+  if (e.target === document.getElementById('modal') || e.target.classList.contains('m-back')) closeModal();
+}
+function modalAdd() {
+  if (!curItem) return;
+  cart[curItem.id] ? cart[curItem.id].qty++ : (cart[curItem.id] = { item: curItem, qty: 1 });
+  updateBar(); renderCat(curCat); closeModal(); showToast('Added to order ✓');
+}
+
+// ── CART MODAL ──
+function openCart() {
+  if (Object.keys(cart).length === 0) return;
+  renderCartModal();
+  document.getElementById('cartModal').classList.add('open');
+}
+function closeCart() { document.getElementById('cartModal').classList.remove('open'); }
+function closeCartBack(e) {
+  if (e.target === document.getElementById('cartModal') || e.target.classList.contains('cm-back')) closeCart();
+}
+function renderCartModal() {
+  const ids = Object.keys(cart);
+  if (ids.length === 0) {
+    document.getElementById('cartList').innerHTML = '<div class="empty-c">🛒 Your order is empty</div>';
+    document.getElementById('cartSum').innerHTML = '';
+    return;
+  }
+  const subtotal = ids.reduce((s, id) => s + cart[id].item.price * cart[id].qty, 0);
+  const gst = Math.round(subtotal * 0.05);
+  const total = subtotal + gst;
+  document.getElementById('cartList').innerHTML = ids.map(id => {
+    const { item, qty } = cart[id];
+    return `<div class="ci">
+      <img class="ci-img" src="${item.img}" alt="${item.name}" loading="lazy">
+      <div class="ci-info">
+        <div class="ci-name">${item.name}</div>
+        <div class="ci-price">₹${item.price} × ${qty} = ₹${item.price * qty}</div>
+      </div>
+      <div class="ci-ctrl">
+        <button class="ci-btn" onclick="cartChange(${id},-1)">−</button>
+        <span class="ci-q">${qty}</span>
+        <button class="ci-btn" onclick="cartChange(${id},1)">+</button>
+      </div>
+    </div>`;
+  }).join('');
+  document.getElementById('cartSum').innerHTML = `
+    <div class="cs-row"><span>Subtotal</span><span>₹${subtotal}</span></div>
+    <div class="cs-row"><span>GST (5%)</span><span>₹${gst}</span></div>
+    <div class="cs-total"><span class="cs-tl">Total</span><span class="cs-tv">₹${total}</span></div>`;
+}
+function cartChange(id, d) {
+  if (!cart[id]) return;
+  cart[id].qty += d;
+  if (cart[id].qty <= 0) delete cart[id];
+  updateBar(); renderCat(curCat); renderCartModal();
+}
+
+// ── NAME MODAL ──
+function goToName() {
+  if (Object.keys(cart).length === 0) return;
+  closeCart();
+  // populate order summary inside name modal
+  const ids = Object.keys(cart);
+  const subtotal = ids.reduce((s, id) => s + cart[id].item.price * cart[id].qty, 0);
+  const gst = Math.round(subtotal * 0.05);
+  const total = subtotal + gst;
+  const items = ids.map(id => {
+    const { item, qty } = cart[id];
+    return `<div class="nm-sum-item"><span>${item.name} × ${qty}</span><span>₹${item.price * qty}</span></div>`;
+  }).join('');
+  document.getElementById('nmSummary').innerHTML = `
+    <div class="nm-sum-title">Order Summary</div>
+    ${items}
+    <div class="nm-sum-total"><span class="nm-sum-tl">Total (incl. GST)</span><span class="nm-sum-tv">₹${total}</span></div>`;
+  setTimeout(() => document.getElementById('nameModal').classList.add('open'), 320);
+}
+function closeNameModal() { document.getElementById('nameModal').classList.remove('open'); }
+function checkReady() {
+  const n = document.getElementById('custName').value.trim();
+  const t = document.getElementById('tableNum').value.trim();
+  document.getElementById('nmBtn').disabled = !(n.length >= 2 && t.length >= 1);
+}
+
+// ── SEND TO WHATSAPP ──
+function sendOrder() {
+  const name = document.getElementById('custName').value.trim();
+  const table = document.getElementById('tableNum').value.trim();
+  if (!name || !table) return;
+  const ids = Object.keys(cart);
+  if (ids.length === 0) return;
+
+  const subtotal = ids.reduce((s, id) => s + cart[id].item.price * cart[id].qty, 0);
+  const gst = Math.round(subtotal * 0.05);
+  const total = subtotal + gst;
+  const now = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+
+  let msg = `🍕 *NEW ORDER — Sparrow Italian Pizza*\n`;
+  msg += `━━━━━━━━━━━━━━━━━━━━━━\n`;
+  msg += `👤 *Customer:* ${name}\n`;
+  msg += `🪑 *${table}*\n`;
+  msg += `🕐 *Time:* ${now}\n`;
+  msg += `━━━━━━━━━━━━━━━━━━━━━━\n`;
+  msg += `📋 *ORDER ITEMS:*\n\n`;
+  ids.forEach(id => {
+    const { item, qty } = cart[id];
+    msg += `${item.veg ? '🟢' : '🔴'} *${item.name}*\n`;
+    msg += `   Qty: ${qty}  ×  ₹${item.price}  =  ₹${item.price * qty}\n\n`;
+  });
+  msg += `━━━━━━━━━━━━━━━━━━━━━━\n`;
+  msg += `Subtotal: ₹${subtotal}\n`;
+  msg += `GST (5%): ₹${gst}\n`;
+  msg += `*💰 TOTAL: ₹${total}*\n`;
+  msg += `━━━━━━━━━━━━━━━━━━━━━━\n`;
+  msg += `📲 _Sent via Sparrow Digital Menu_`;
+
+  const url = `https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent(msg)}`;
+  window.open(url, '_blank');
+
+  document.getElementById('nameModal').classList.remove('open');
+  document.getElementById('sentName').textContent = `Thank you, ${name}! 🙏`;
+  setTimeout(() => document.getElementById('sent').classList.add('show'), 300);
+}
+
+// ── RESET ──
+function resetOrder() {
+  cart = {};
+  updateBar();
+  document.getElementById('custName').value = '';
+  document.getElementById('tableNum').value = '';
+  document.getElementById('nmBtn').disabled = true;
+  document.getElementById('sent').classList.remove('show');
+  renderCat(curCat);
+}
+
+// ── TOAST ──
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+// ── SPLASH ──
+setTimeout(() => {
+  const s = document.getElementById('splash');
+  s.style.transition = 'opacity .5s';
+  s.style.opacity = '0';
+  setTimeout(() => s.style.display = 'none', 500);
+}, 2500);
+
+// ── INIT ──
+renderCat('pizza');
+</script>
+</body>
+</html>
